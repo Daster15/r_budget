@@ -1,0 +1,58 @@
+de:
+  field_deliverable_is_closed: Leistung abgeschlossen
+  field_deliverable_is_protected: Leistung geschützt
+  field_cost_per_hour: Kosten pro Stunde
+  field_total_hours: Stunden Total
+  field_overhead: Gemeinkosten
+  label_deliverable_assigns: Zugewiesen
+  label_overhead: Gemeinkosten
+  field_materials: Materialkosten
+  label_materials: Material
+  field_profit: Profit
+  field_budget: Budget
+  label_budget: Budget
+  field_assigns: Zugewiesen
+  label_deliverable_plural: Leistungen
+  label_deliverable_status_plural: Leistungsstatuses
+  field_fixed_cost: Festpreis
+  field_deliverable: Leistungen
+  field_deliverable_subject: Leistungsbezeichnung
+  field_due: Fällig
+  field_agreement_date: Vertragsdatum
+  label_deliverable: Leistungen
+  message_updated_issues: "%{count} Tickets aktualisiert"
+  label_materials: Material
+  label_profit: Profit
+  label_deliverable_new: Neue Leistung
+  label_deliverable_status_new: Neuer Status
+  label_fixed_cost: Festpreis
+  permission_set_deliverable: Set Leistungen
+  caption_due: Fällig
+  caption_agreement_date: Vertrag
+  caption_progress: Fortschritt
+  caption_subject: Thema
+  caption_score: Bewertung
+  caption_labor_budget: Arbeitskosten
+  caption_spent: Aufgewendet
+  caption_deliverable_issue_progress: Aufgewendete Zeit / Geschätzte Zeit
+  caption_deliverable_assign_progress: Aufgewendete Zeit / Zugewiesene Zeit
+  label_update_deliverable: Leistung aktualisieren
+  label_labor_budget: Arbeitskosten
+  label_labor_budget_spent: Arbeitskosten aufgewendet
+  label_labor_budget_remaining: Arbeitskosten verbleibend
+  label_progress: Fortschritt
+  label_budget_score: Budgetbewertung
+  label_overruns: Überschreitung
+  label_missing_on: Missing on
+  label_next_due_date: Nächste Fälligkeit
+  label_completion: Abschluss
+  label_potential_profit: Vorraussichtlicher Profit
+  label_bulk_assign: Alle zuweisen
+  label_labor: Arbeit   
+  label_assigned_hours: Zugewiesene Stunden
+  label_supervisor_group: Supervisorgruppe
+  error_no_default_issue_status: Es wurde kein Standardwert für Leistungsstatus definiert. Prüfen Sie die Konfiguration (Gehe zu "Administration -> Leistungsstatuses").
+  field_deliverable_protected_fields: Geschützte Felder
+  text_deliverable_protected_fields: Nur Supervisor können geschützte Felder in Leistungen editieren.
+  text_supervisor_group_info: Benutzer dieser Gruppe haben Administratorrechte in Budget.
+  settings_deliverable_query_defaults: Leistungen Standardwerte Abfragen

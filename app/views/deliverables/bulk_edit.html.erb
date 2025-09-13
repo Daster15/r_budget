@@ -1,0 +1,112 @@
+<h2>Deliverables</h2>
+<ul>
+<% @deliverables_selected.each do |de| %>
+  <li><%= de.name %></li>
+<% end %>
+</ul>
+<% if @saved_issues && @unsaved_issues.present? %>
+  <div id="errorExplanation">
+  <span>
+    <%= l(:notice_failed_to_save_issues,
+          :count => @unsaved_issues.size,
+          :total => @saved_issues.size,
+          :ids => @unsaved_issues.map {|i| "##{i.id}"}.join(', ')) %>
+  </span>
+    <ul>
+      <% bulk_edit_error_messages(@unsaved_issues).each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_tag(bulk_update_deliverables_path, :id => 'bulk_edit_form') do %>
+  <%= @deliverables_selected.collect {|i| hidden_field_tag('ids[]', i.id, :id => nil)}.join("\n").html_safe %>
+  <div class="box tabular">
+    <fieldset class="attributes">
+      <legend><%= l(:label_change_properties) %></legend>
+
+      <div class="splitcontent">
+        <div class="splitcontentleft">
+            <p>
+              <label for="issue_project_id"><%= l(:field_project) %></label>
+              <%= select_tag('status_id',
+                             #options_for_select(@deliverable_status),
+                             options_for_select(@deliverable_status.collect { | status | [status.name, status.id] }, nil),
+                             :onchange => "") %>
+            </p>
+            <p>
+             <label for="due_date"><%= l(:field_project) %></label>
+              <%= date_field_tag('due', '', :size => 10) %>
+            </p>
+          <p>
+          <legend><%= l(:field_notes) %></legend>
+          <%= text_area_tag 'description', @notes, :cols => 60, :rows => 10, :class => 'wiki-edit',
+                            :data => {
+                              :auto_complete => true
+                            }
+          %>
+          <%= wikitoolbar_for 'description' %>
+          </p>
+        </div>
+      </div>
+      <%= hidden_field_tag :previous_request, request.referer %>
+
+      <% custom_fields = @custom_fields %>
+      <% custom_fields_full_width = custom_fields.select { |value| value.full_width_layout? } %>
+
+
+      <% if custom_fields.present? %>
+        <div class="splitcontent">
+          <div class="splitcontentleft">
+            <% i = 0 %>
+            <% split_on = (custom_fields.size / 2.0).ceil - 1 %>
+            <% custom_fields.each do |custom_field| %>
+              <p>
+                <label><%= custom_field.name %></label>
+                <%= custom_field_tag_for_bulk_edit('custom_fields_update', custom_field, @issues, @issue_params[:custom_field_values][custom_field.id.to_s]) %>
+              </p>
+              <% if i == split_on %>
+                </div><div class="splitcontentright">
+              <% end %>
+              <% i += 1 %>
+            <% end %>
+            </div>
+            </div>
+      <% end %>
+
+      <% custom_fields_full_width.each do |custom_field| %>
+        <p>
+          <label><%= custom_field.name %></label>
+          <%= custom_field_tag_for_bulk_edit('issue', custom_field, @issues, @issue_params[:custom_field_values][custom_field.id.to_s]) %>
+        </p>
+      <% end %>
+    </fieldset>
+
+  </div>
+
+  <% if @values_by_custom_field.present? %>
+    <div class="flash warning">
+      <%= l(:warning_fields_cleared_on_bulk_edit) %>:<br />
+      <%= safe_join(@values_by_custom_field.map {|field, ids| content_tag "span", "#{field.name} (#{ids.size})"}, ', ') %>
+    </div>
+  <% end %>
+
+  <p><%= submit_tag l(:button_submit) %></p>
+
+<% end %>
+
+<%= javascript_tag do %>
+  $(window).on('load', function(){
+  $(document).on('change', 'input[data-disables]', function(){
+  if ($(this).prop('checked')){
+  $($(this).data('disables')).attr('disabled', true).val('');
+  } else {
+  $($(this).data('disables')).attr('disabled', false);
+  }
+  });
+  });
+  $(document).ready(function(){
+  $('input[data-disables]').trigger('change');
+  });
+<% end %>

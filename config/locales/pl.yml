@@ -1,0 +1,74 @@
+pl:
+  field_deliverable_is_closed: Produkt zamknięty
+  field_deliverable_is_protected: Produkt chroniony
+  field_cost_per_hour: Stawka za godzine
+  field_total_hours: Suma godzin
+  field_overhead: Natrzut
+  label_deliverable_assigns: Przypisani
+  label_overhead: Overhead
+  field_materials: Koszt materiałów
+  label_materials: Materiały
+  field_profit: Zysk
+  field_budget: Budżet
+  label_budget: Budżet
+  field_assigns: Przypisani
+  label_deliverable_plural: Produkty
+  label_deliverable_status_plural: Statusy produktów
+  field_fixed_cost: Ustalona stawka
+  field_deliverable: Produkt
+  field_deliverable_subject: Produkt
+  field_due: Data zakończenia
+  field_agreement_date: Data umowy
+  label_deliverable: Produkt
+  message_updated_issues: "Zaktualizowano %{count} zagadnień"
+  label_materials: Materiały
+  label_profit: Zysk
+  label_deliverable_new: Nowy produkt
+  label_deliverable_status_new: Nowy status
+  label_fixed_cost: Ustalona stawka
+  permission_set_deliverable: Przypisywanie produktów
+  caption_due: Do
+  caption_agreement_date: Umowa
+  caption_progress: Postęp
+  caption_subject: Temat
+  caption_score: Punkty
+  caption_labor_budget: Budżet robocizny
+  caption_spent: Wydano
+  caption_deliverable_issue_progress: Czas spędzony / Czas szacowany
+  caption_deliverable_assign_progress: Czas spędzony / Czas przydzielony
+  label_update_deliverable: Zaktualizuj produkt
+  label_labor_budget: Budżet robocizny
+  label_labor_budget_spent: Wydany budżet robocizny
+  label_labor_budget_remaining: Pozostały budżet robocizny
+  label_progress: Postęp
+  label_budget_score: Wynik budżetu
+  label_overruns: Przekroczenia
+  label_missing_on: Przekroczony w
+  label_next_due_date: Następna data oddania
+  label_completion: Ukończenie
+  label_potential_profit: Potencjalny zysk
+  label_bulk_assign: Przypisanie masowe
+  label_labor: Robocizna
+  label_assigned_hours: Przypisane godziny
+  label_supervisor_group: Grupa nadzorująca
+  error_no_default_issue_status: Nie zdefiniowana domyślnego statusu produktu. Sprawdź konfigurację ("Administracja -> Statusy produktów").
+  field_deliverable_protected_fields: Pola chronione
+  text_deliverable_protected_fields: Tylko nazdorujący będą mieli możliwość edytowania
+    pól chronionych w produktach.
+  text_supervisor_group_info: Użytkownicy tej grupy będą mieli uprawnienia administatora w Budżecie.
+  settings_deliverable_query_defaults: Domyślna kwerenda produktów
+  time_entry_on_delivery_blocked: "Nie można dokonywać zmian dla zamkniętego budżetu [%{budget}] w zagadnienu"
+  time_entry_on_delivery_blocked_edit: "Nie można edytować czasu pracy dla zamkniętego budżetu [%{budget}] w zagadnienu"
+  time_entry_on_delivery_blocked_delete: "Nie można usuwać czasu pracy dla zamkniętego budżetu [%{budget}] w zagadnienu"
+  timesheet_on_delivery_blocked: "Nie rejestrować czasu pracy w zagadnieniu dla zamkniętego budżetu "
+  lock_time_entry_after_budget_lock: Blokada rejestracji czasu pracy
+  time_lock_deliverable: Blokada rejestracji czasu pracy działa tylko dla zamkniętych pozycji
+  lock_select_after_budget_lock: Blokada wyboru budżetu
+  select_lock_deliverable: Blokada pola wyboru budżetu działa tylko dla zamkniętych pozycji
+  field_time_is_closed: Edycja zamknięta
+  field_select_is_closed: Pole wyboru budżetu zamknięte
+  Total_cost: Koszty
+  spent_time_accepted: Spent time ( accepted )
+  field_spent_time_accepted: Spent time ( accepted )
+  field_total_cost: Koszty
+  field_deliverable_author : Autor

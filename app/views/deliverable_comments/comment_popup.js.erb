@@ -1,0 +1,8 @@
+
+$modal_container = $('#ajax-modal')
+$modal_container.html('<%= escape_javascript(render :partial => 'deliverable_comments/test', locals: { deliverable_id: @deliverable_id, user_id: @user_id, remote: true }) %>');
+showModal('ajax-modal', '650px');
+$modal_container.css('max-height', 'calc(100vh - 200px)');
+$modal_container.css('overflow-y', 'auto');
+
+

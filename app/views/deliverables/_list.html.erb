@@ -1,0 +1,53 @@
+<%= form_tag({}, :data => {:cm_url => deliverable_menu_path}) do -%>
+  <%= hidden_field_tag 'back_url', url_for(params), id: nil %>
+  <div class="autoscroll">
+    <table id="deliverable-list" class="list deliverables">
+      <thead>
+      <tr>
+        <th class="checkbox hide-when-print">
+          <%= check_box_tag 'check_all', '', false, :class => 'toggle-selection',
+                            :title => "#{l(:button_check_all)}/#{l(:button_uncheck_all)}" %>
+        </th>
+        <% if Redmine::VERSION::MAJOR == 3 and Redmine::VERSION::MINOR == 3 %>
+          <% query.inline_columns.each do |column| %>
+            <%= column_header(column) %>
+          <% end %>
+        <% else %>
+          <% query.inline_columns.each do |column| %>
+            <%= column_header(query, column) %>
+          <% end %>
+        <% end %>
+      </tr>
+      </thead>
+      <% previous_group = false %>
+      <tbody>
+      <% deliverables.each do |deliverable| -%>
+        <% if @query.grouped? && (group = @query.group_by_column.value(deliverable)) != previous_group %>
+          <% reset_cycle %>
+          <tr class="group open">
+            <td colspan="<%= query.inline_columns.length + 1 %>">
+              <%= group.blank? ? l(:label_none) : column_content(@query.group_by_column, deliverable) %>
+            </td>
+          </tr>
+          <% previous_group = group %>
+        <% end %>
+        <tr id="deliverable-<%= deliverable.id %>" class="time-entry <%= cycle("odd", "even") %> hascontextmenu">
+          <td class="checkbox hide-when-print"><%= check_box_tag("ids[]", deliverable.id, false, :id => nil) %></td>
+          <%= raw query.inline_columns.map { |column| "<td class=\"#{column.css_classes}\">#{column_content(column, deliverable)}</td>" }.join %>
+        </tr>
+        <% @query.block_columns.each do |column|
+          if (text = column_content(column, deliverable)) && text.present? -%>
+            <tr class="<%= current_cycle %>" style="display: none;">
+              <td colspan="<%= @query.inline_columns.size + 1 %>" class="<%= column.css_classes %>">
+                <%= text %>
+              </td>
+            </tr>
+          <% end %>
+        <% end %>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+

@@ -1,0 +1,22 @@
+<%= form_with(model: deliverable_comment) do |form| %>
+	<%= form.hidden_field :post_id %>
+	<textarea cols="60" rows="10" accesskey="e" class="wiki-edit" name="deliverable[description]"
+	          id="deliverable_description">dasadsadsadsadsadas</textarea>
+	<div class="jstEditor">
+		<%= form.text_area :text,
+		                cols: 60,
+		                rows: 10,
+		                class: 'wiki-edit',
+		                no_label: true %>
+	</div>
+	<div class="actions">
+		<%= form.submit %>
+	</div>
+
+<% end %>
+
+
+
+
+
+

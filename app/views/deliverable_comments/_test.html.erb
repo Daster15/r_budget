@@ -1,0 +1,12 @@
+<%= form_tag new_deliverable_comment_path, method: :get do %>
+	<%= hidden_field_tag :deliverable_id, @deliverable_id %>
+	<%= hidden_field_tag :user_id, @user_id %>
+	<%= text_area_tag :text, @notes, :cols => 60, :rows => 10, :class => 'wiki-edit',
+	                  :data => {
+		                  :auto_complete => true
+	                  }
+	%>
+	<%= wikitoolbar_for 'text' %>
+
+	<%= submit_tag "Save Comment", class: "btn btn-primary", id: "submit-search"%>
+<% end %>
